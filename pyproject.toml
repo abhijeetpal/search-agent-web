@@ -10,7 +10,7 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
-    {name = "Search Agent Team"},
+    {name = "abhijeetpal"},
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -42,9 +42,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/<your-username>/search-agent-web"
-Repository = "https://github.com/<your-username>/search-agent-web"
-BugTracker = "https://github.com/<your-username>/search-agent-web/issues"
+Homepage = "https://github.com/abhijeetpal/search-agent-web"
+Repository = "https://github.com/abhijeetpal/search-agent-web"
+BugTracker = "https://github.com/abhijeetpal/search-agent-web/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

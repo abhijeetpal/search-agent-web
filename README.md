@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![CI](https://github.com/<your-username>/search-agent-web/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-username>/search-agent-web/actions/workflows/ci.yml)
+[![CI](https://github.com/abhijeetpal/search-agent-web/actions/workflows/ci.yml/badge.svg)](https://github.com/abhijeetpal/search-agent-web/actions/workflows/ci.yml)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 
 _A lightweight, fully local, autonomous RAG agent — zero API costs, total privacy._
@@ -41,7 +41,7 @@ A **Retrieval-Augmented Generation (RAG)** agent that augments a locally running
 Prerequisites: Python 3.10+, [Ollama](https://ollama.com/download) installed.
 
 ```bash
-git clone https://github.com/<your-username>/search-agent-web.git
+git clone https://github.com/abhijeetpal/search-agent-web.git
 cd search-agent-web
 ```
 
@@ -236,7 +236,7 @@ search-agent-web/
 ### Setup for Development
 
 ```bash
-git clone https://github.com/<your-username>/search-agent-web.git
+git clone https://github.com/abhijeetpal/search-agent-web.git
 cd search-agent-web
 python -m venv .venv
 source .venv/bin/activate   # or .venv\Scripts\activate on Windows
