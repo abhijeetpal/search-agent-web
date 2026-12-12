@@ -1,0 +1,43 @@
+# Golden routing set (OBJ-1).  expect: search | no_search
+# Used offline by tests/test_eval_routing.py (Stage 1 only) and live by scripts/bench.py.
+- {q: "What is the latest news on AI?", expect: search}
+- {q: "latest iPhone release date", expect: search}
+- {q: "weather in Pune today", expect: search}
+- {q: "What's the weather like tomorrow in Mumbai?", expect: search}
+- {q: "stock price of AAPL right now", expect: search}
+- {q: "stock market today", expect: search}
+- {q: "who won the match yesterday", expect: search}
+- {q: "current price of bitcoin", expect: search}
+- {q: "election results this year", expect: search}
+- {q: "breaking news in India", expect: search}
+- {q: "live cricket score", expect: search}
+- {q: "recent updates on the Mars mission", expect: search}
+- {q: "who is the current prime minister of the UK", expect: search}
+- {q: "exchange rate USD to INR today", expect: search}
+- {q: "newest version of Python released", expect: search}
+- {q: "Define photosynthesis", expect: no_search}
+- {q: "What is the capital of France?", expect: no_search}
+- {q: "Explain the theory of relativity", expect: no_search}
+- {q: "How does the stock market work?", expect: no_search}
+- {q: "What does the word effervescent mean?", expect: no_search}
+- {q: "formula for the area of a circle", expect: no_search}
+- {q: "who wrote Pride and Prejudice", expect: no_search}
+- {q: "difference between TCP and UDP", expect: no_search}
+- {q: "how does a refrigerator work", expect: no_search}
+- {q: "history of the Roman Empire", expect: no_search}
+- {q: "synonym for happy", expect: no_search}
+- {q: "what is the population of Canada", expect: no_search}
+- {q: "explain recursion with an example", expect: no_search}
+- {q: "definition of entropy", expect: no_search}
+- {q: "what are the benefits of exercise", expect: no_search}
+# Ambiguous at Stage 1 — decided by the LLM (only scored in live mode)
+- {q: "Tell me about black holes", expect: no_search}
+- {q: "Who is the CEO of OpenAI", expect: search}
+- {q: "Is it safe to travel to Japan", expect: search}
+- {q: "Write a haiku about autumn", expect: no_search}
+- {q: "Prepare a plan for appearing in CCAR-F certification", expect: search}
+- {q: "Convert 10 miles to kilometres", expect: no_search}
+- {q: "best laptops under 1000 dollars", expect: search}
+- {q: "Summarise the plot of Hamlet", expect: no_search}
+- {q: "Is the Python 3.13 release stable", expect: search}
+- {q: "What happened in the news about the Fed this week", expect: search}

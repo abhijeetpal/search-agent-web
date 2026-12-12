@@ -1,0 +1,119 @@
+# Keyword / Regex Filters for Stage 1 Intent Detection
+# =====================================================
+# This file defines the patterns used by `KeywordFilter` to rapidly
+# classify user queries as "parametric" (answerable from static LLM
+# knowledge) or "realtime" (requires web search).
+#
+# This is the **canonical schema** for the keyword-filter subsystem.
+# Field names use a flat convention (e.g. `realtime_exact_phrases`)
+# matching the `KeywordFilterConfig` dataclass in `src/config.py`.
+#
+# See also: docs/low-level-design.md §3.7
+#           docs/architecture.md §9.1 (design reference — nested schema)
+#
+# Matching logic (in order):
+#   1. Real-time exact phrases / single words → realtime
+#   2. Parametric exact phrases / single words (≥ min_matches) → parametric
+#   3. No match → ambiguous (deferred to Stage-2 LLM classifier)
+#
+# Configurable via environment variable:
+#   RAG_MIN_MATCHES_FOR_PARAMETRIC_SKIP — overrides `min_matches` below
+
+keyword_filters:
+  # ── Real-time indicators (these queries NEED web search) ──
+  realtime_exact_phrases:
+    - "what is the latest"
+    - "latest news on"
+    - "current weather in"
+    - "stock price of"
+    - "who is the current"
+    - "results for"
+
+  realtime_single_words:
+    - "news"
+    - "weather"
+    - "forecast"
+    - "stock"
+    - "price"
+    - "latest"
+    - "current"
+    - "update"
+    - "recent"
+    - "today"
+    - "now"
+    - "live"
+    - "score"
+    - "election"
+    - "covid"
+    - "coronavirus"
+
+  realtime_regex_patterns:
+    - '\b(?:news?|headlines?|breaking)\b'
+    - '\b(?:weather|temperature|forecast)\b'
+    - '\b(?:stock|share) price\b'
+    - '\b(?:exchange|interest|mortgage) rates?\b'
+    - '\b(?:election|poll|vote\w*)\b'
+    - '\bwho (?:is|are) the (?:current|new|latest)\b'
+    - '\bwhat (?:is|was|are|were) the\b.*\b(?:latest|current|today)\b'
+
+  # ── Parametric indicators (can be answered from static knowledge) ──
+  parametric_exact_phrases:
+    - "what is the capital of"
+    - "what is the meaning of"
+    - "explain the theory of"
+    - "who wrote"
+    - "what is * in math"
+    - "formula for"
+    - "definition of"
+    - "history of"
+    - "how does * work"
+    - "what are the benefits of"
+    - "difference between * and"
+    - "what does * mean"        # wildcard: any single word
+
+  parametric_single_words:
+    - "define"
+    - "explain"
+    - "meaning"
+    - "formula"
+    - "capital"
+    - "population"
+    - "synonym"
+    - "antonym"
+    - "grammar"
+    - "syntax"
+
+  parametric_regex_patterns:
+    - '\b(?:define|definition|meaning)\b'
+    - '\b(?:capital|population|area)\b.*\b(?:of|in)\b'
+    - '\b(?:formula|equation|theorem)\b'
+    - '\bhow (?:does|do) .{1,60} work\b'
+    - '\bwho (?:wrote|created|invented|discovered)\b'
+    - '\bwhat (?:is|was|are|were) the (?:capital|population|area|definition|meaning)\b'
+
+  # Words that make a real-time reading unambiguous. A real-time word without
+  # one of these loses to a matching parametric pattern ("how does the stock
+  # market work" -> parametric, "stock market today" -> realtime).
+  realtime_strong_words:
+    - "latest"
+    - "today"
+    - "tonight"
+    - "tomorrow"
+    - "yesterday"
+    - "now"
+    - "current"
+    - "currently"
+    - "recent"
+    - "recently"
+    - "live"
+    - "breaking"
+    - "newest"
+    - "upcoming"
+    - "right now"
+    - "this week"
+    - "this month"
+    - "this year"
+    - "so far"
+
+  # ── Threshold ──
+  min_matches: 1

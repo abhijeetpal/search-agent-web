@@ -1,0 +1,11 @@
+# LLM / Ollama configuration
+# ==============================
+# This file sets the default local LLM model used by the RAG agent.
+# Settings can be overridden via environment variables with the RAG_ prefix.
+# See src/config.py for all available settings.
+
+ollama_base_url: "http://localhost:11434"
+llm_model_name: "gemma4:e4b"
+llm_temperature: 0.0
+llm_max_tokens: 4096
+llm_num_ctx: 4096
